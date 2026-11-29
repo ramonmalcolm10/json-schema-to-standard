@@ -1,0 +1,41 @@
+{
+  "name": "json-schema-to-standard",
+  "version": "0.1.0",
+  "description": "A JSON Schema as a Standard Schema, with your backend's own messages. About 1 KB.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ramon Malcolm",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ramonmalcolm10/json-schema-to-standard.git"
+  },
+  "keywords": [
+    "json-schema",
+    "standard-schema",
+    "validation",
+    "forms",
+    "laravel",
+    "go"
+  ],
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "size": "bun scripts/size.mjs"
+  },
+  "devDependencies": {
+    "@standard-schema/spec": "^1.1.0",
+    "@types/bun": "^1.4.0",
+    "typescript": "^7.0.2"
+  }
+}

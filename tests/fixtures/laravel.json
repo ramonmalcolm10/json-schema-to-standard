@@ -1,0 +1,268 @@
+{
+ "laravel": "13.44.1",
+ "schema": {
+ "properties": {
+ "first_name": {
+ "minLength": 2,
+ "maxLength": 50,
+ "type": "string"
+ },
+ "email": {
+ "maxLength": 255,
+ "format": "email",
+ "type": "string"
+ },
+ "phone": {
+ "maxLength": 20,
+ "pattern": "^\\+?[0-9 ]{7,15}$",
+ "type": "string"
+ },
+ "website": {
+ "maxLength": 255,
+ "format": "uri",
+ "type": "string"
+ },
+ "employees": {
+ "minimum": 1,
+ "maximum": 100000,
+ "type": "integer"
+ },
+ "plan": {
+ "enum": [
+ "free",
+ "pro",
+ "team"
+ ],
+ "type": "string"
+ },
+ "start_date": {
+ "format": "date",
+ "type": "string"
+ },
+ "tags": {
+ "maxItems": 2,
+ "items": {
+ "type": "string"
+ },
+ "uniqueItems": true,
+ "type": "array"
+ }
+ },
+ "type": "object",
+ "required": [
+ "first_name",
+ "email",
+ "employees",
+ "plan",
+ "start_date"
+ ]
+ },
+ "messages": {
+ "first_name": {
+ "type": "The first name field must be a string.",
+ "required": "The first name field is required.",
+ "minLength": "The first name field must be at least 2 characters.",
+ "maxLength": "The first name field must not be greater than 50 characters."
+ },
+ "email": {
+ "type": "The email field must be a string.",
+ "required": "The email field is required.",
+ "maxLength": "The email field must not be greater than 255 characters.",
+ "format": "The email field must be a valid email address."
+ },
+ "phone": {
+ "type": "The phone field must be a string.",
+ "maxLength": "The phone field must not be greater than 20 characters.",
+ "pattern": "The phone field format is invalid."
+ },
+ "website": {
+ "type": "The website field must be a string.",
+ "maxLength": "The website field must not be greater than 255 characters.",
+ "format": "The website field must be a valid URL."
+ },
+ "employees": {
+ "type": "The employees field must be an integer.",
+ "required": "The employees field is required.",
+ "minimum": "The employees field must be at least 1.",
+ "maximum": "The employees field must not be greater than 100000."
+ },
+ "plan": {
+ "type": "The plan field must be a string.",
+ "required": "The plan field is required.",
+ "enum": "The selected plan is invalid."
+ },
+ "start_date": {
+ "type": "The start date field must be a string.",
+ "required": "The start date field is required.",
+ "format": "The start date field must match the format Y-m-d."
+ },
+ "tags": {
+ "type": "The tags field must be a list.",
+ "maxItems": "The tags field must not have more than 2 items.",
+ "uniqueItems": "The tags field has a duplicate value."
+ }
+ },
+ "cases": [
+ {
+ "case": "nothing",
+ "input": {},
+ "errors": {
+ "first_name": "The first name field is required.",
+ "email": "The email field is required.",
+ "employees": "The employees field is required.",
+ "plan": "The plan field is required.",
+ "start_date": "The start date field is required."
+ }
+ },
+ {
+ "case": "valid",
+ "input": {
+ "first_name": "Ada",
+ "email": "ada@example.com",
+ "employees": 12,
+ "plan": "pro",
+ "start_date": "2026-11-29"
+ },
+ "errors": {}
+ },
+ {
+ "case": "valid, every optional field",
+ "input": {
+ "first_name": "Ada",
+ "email": "ada@example.com",
+ "employees": 12,
+ "plan": "pro",
+ "start_date": "2026-11-29",
+ "phone": "+1 555 0100",
+ "website": "https://example.com",
+ "tags": [
+ "a",
+ "b"
+ ]
+ },
+ "errors": {}
+ },
+ {
+ "case": "too short, too small, not in the list",
+ "input": {
+ "first_name": "A",
+ "employees": 0,
+ "plan": "gold",
+ "email": "ada@example.com",
+ "start_date": "2026-11-29"
+ },
+ "errors": {
+ "first_name": "The first name field must be at least 2 characters.",
+ "employees": "The employees field must be at least 1.",
+ "plan": "The selected plan is invalid."
+ }
+ },
+ {
+ "case": "too long, too big",
+ "input": {
+ "first_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+ "employees": 100001,
+ "email": "ada@example.com",
+ "plan": "pro",
+ "start_date": "2026-11-29"
+ },
+ "errors": {
+ "first_name": "The first name field must not be greater than 50 characters.",
+ "employees": "The employees field must not be greater than 100000."
+ }
+ },
+ {
+ "case": "formats",
+ "input": {
+ "email": "nope",
+ "website": "example.com",
+ "start_date": "2026-02-30",
+ "first_name": "Ada",
+ "employees": 12,
+ "plan": "pro"
+ },
+ "errors": {
+ "email": "The email field must be a valid email address.",
+ "website": "The website field must be a valid URL.",
+ "start_date": "The start date field must match the format Y-m-d."
+ }
+ },
+ {
+ "case": "an address with no dot",
+ "input": {
+ "email": "ada@localhost",
+ "first_name": "Ada",
+ "employees": 12,
+ "plan": "pro",
+ "start_date": "2026-11-29"
+ },
+ "errors": {}
+ },
+ {
+ "case": "pattern",
+ "input": {
+ "phone": "12",
+ "first_name": "Ada",
+ "email": "ada@example.com",
+ "employees": 12,
+ "plan": "pro",
+ "start_date": "2026-11-29"
+ },
+ "errors": {
+ "phone": "The phone field format is invalid."
+ }
+ },
+ {
+ "case": "wrong types",
+ "input": {
+ "first_name": 5,
+ "employees": 1.5,
+ "tags": "a",
+ "email": "ada@example.com",
+ "plan": "pro",
+ "start_date": "2026-11-29"
+ },
+ "errors": {
+ "first_name": "The first name field must be a string.",
+ "employees": "The employees field must be an integer.",
+ "tags": "The tags field must be a list."
+ }
+ },
+ {
+ "case": "too many tags",
+ "input": {
+ "tags": [
+ "a",
+ "b",
+ "c"
+ ],
+ "first_name": "Ada",
+ "email": "ada@example.com",
+ "employees": 12,
+ "plan": "pro",
+ "start_date": "2026-11-29"
+ },
+ "errors": {
+ "tags": "The tags field must not have more than 2 items."
+ }
+ },
+ {
+ "case": "duplicate tags",
+ "input": {
+ "tags": [
+ "a",
+ "a"
+ ],
+ "first_name": "Ada",
+ "email": "ada@example.com",
+ "employees": 12,
+ "plan": "pro",
+ "start_date": "2026-11-29"
+ },
+ "errors": {
+ "tags.0": "The tags.0 field has a duplicate value.",
+ "tags.1": "The tags.1 field has a duplicate value."
+ }
+ }
+ ]
+}

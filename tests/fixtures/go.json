@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$ref": "#/$defs/Signup",
+  "$defs": {
+    "Address": {
+      "properties": {
+        "city": {
+          "type": "string",
+          "minLength": 1
+        },
+        "postcode": {
+          "type": "string",
+          "pattern": "^[0-9]{5}$"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "city"
+      ]
+    },
+    "Signup": {
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "first_name": {
+          "type": "string",
+          "maxLength": 50,
+          "minLength": 2
+        },
+        "employees": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "plan": {
+          "type": "string",
+          "enum": [
+            "free",
+            "pro"
+          ]
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "address": {
+          "$ref": "#/$defs/Address"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "email",
+        "first_name",
+        "employees",
+        "plan",
+        "address"
+      ]
+    }
+  }
+}
