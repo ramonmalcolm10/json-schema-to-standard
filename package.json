@@ -31,7 +31,8 @@
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
-    "size": "bun scripts/size.mjs"
+    "size": "bun scripts/size.mjs",
+    "prepublishOnly": "bun run build && bun test && bun run size"
   },
   "devDependencies": {
     "@standard-schema/spec": "^1.1.0",
